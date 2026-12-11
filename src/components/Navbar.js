@@ -6,83 +6,79 @@ const NavBarContainer = styled.nav`
   top: 0;
   left: 0;
   width: 100%;
-  padding: 15px 30px;
+  padding: 18px 4vw;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   z-index: 100;
-  background: rgba(10, 25, 47, 0.8);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(51, 153, 255, 0.2);
+  background: ${({ $solid }) =>
+    $solid
+      ? 'rgba(20, 20, 20, 0.96)'
+      : 'linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent)'};
+  transition: background 0.3s ease;
+`;
+
+const Brand = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
 `;
 
 const Logo = styled.div`
-  font-size: 24px;
-  font-weight: 700;
-  color: #3399ff;
-  letter-spacing: 2px;
-  cursor: pointer;
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #e50914;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+`;
 
-  &:after {
-    content: '_';
-    animation: blink 1s infinite;
-  }
-
-  @keyframes blink {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
+const LogoMark = styled.img`
+  width: 46px;
+  height: 46px;
+  object-fit: cover;
+  object-position: center 16%;
+  border-radius: 0;
+  opacity: 0.72;
 `;
 
 const NavLinks = styled.div`
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 22px;
 
-  @media (max-width: 768px) {
-    display: ${({ isOpen }) => (isOpen ? 'flex' : 'none')};
+  @media (max-width: 800px) {
+    display: ${({ $open }) => ($open ? 'flex' : 'none')};
     flex-direction: column;
+    align-items: flex-start;
     position: absolute;
-    top: 70px;
+    top: 100%;
     left: 0;
     right: 0;
-    background: rgba(10, 25, 47, 0.95);
-    backdrop-filter: blur(10px);
-    padding: 20px;
-    border-bottom: 1px solid rgba(51, 153, 255, 0.2);
+    background: #141414;
+    padding: 12px 4vw 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 `;
 
 const NavLink = styled.a`
-  color: #fff;
+  color: #e5e5e5;
   text-decoration: none;
-  font-size: 16px;
+  font-size: 0.95rem;
   font-weight: 500;
-  position: relative;
   cursor: pointer;
-  padding: 5px 0;
+  padding: 4px 0;
 
-  &:after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: #3399ff;
-    transition: width 0.3s ease;
+  &:hover,
+  &.active {
+    color: #fff;
   }
 
-  &:hover:after {
-    width: 100%;
-  }
-
-  &.active:after {
-    width: 100%;
+  &.active {
+    box-shadow: inset 0 -2px 0 #e50914;
   }
 `;
 
@@ -94,7 +90,7 @@ const MobileMenuButton = styled.button`
   font-size: 24px;
   cursor: pointer;
 
-  @media (max-width: 768px) {
+  @media (max-width: 800px) {
     display: block;
   }
 `;
@@ -102,22 +98,23 @@ const MobileMenuButton = styled.button`
 const Navbar = ({ sections }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [isOpen, setIsOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
 
-  // Function to scroll to a section
   const scrollToSection = (ref) => {
     ref.current.scrollIntoView({ behavior: 'smooth' });
     setIsOpen(false);
   };
 
-  // Update active section based on scroll position
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100;
+      setSolid(window.scrollY > 40);
+      const scrollPosition = window.scrollY + 120;
 
-      for (let i = sections.length - 1; i >= 0; i--) {
+      for (let i = sections.length - 1; i >= 0; i -= 1) {
         const section = sections[i];
         if (section.ref.current) {
-          const offsetTop = section.ref.current.offsetTop;
+          const offsetTop =
+            section.ref.current.getBoundingClientRect().top + window.scrollY;
 
           if (scrollPosition >= offsetTop) {
             setActiveSection(section.id);
@@ -127,17 +124,21 @@ const Navbar = ({ sections }) => {
       }
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, [sections]);
 
   return (
-    <NavBarContainer>
-      <Logo>HAYAT</Logo>
+    <NavBarContainer $solid={solid}>
+      <Brand>
+        <Logo>Hayat</Logo>
+        <LogoMark src='/hayat-logo.jpg' alt='Hayat Singh' />
+      </Brand>
       <MobileMenuButton onClick={() => setIsOpen(!isOpen)}>
         {isOpen ? '✕' : '☰'}
       </MobileMenuButton>
-      <NavLinks isOpen={isOpen}>
+      <NavLinks $open={isOpen}>
         {sections.map((section) => (
           <NavLink
             key={section.id}

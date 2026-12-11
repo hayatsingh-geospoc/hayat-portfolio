@@ -47,7 +47,7 @@ const LoaderContainer = styled.div`
   left: 0;
   width: 100%;
   height: 100vh;
-  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  background: #141414;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -66,15 +66,16 @@ const ScanLine = styled.div`
     rgba(51, 153, 255, 0.5) 50%,
     rgba(51, 153, 255, 0) 100%
   );
-  box-shadow: 0 0 15px rgba(51, 153, 255, 0.7), 0 0 30px rgba(51, 153, 255, 0.5);
+  box-shadow:
+    0 0 15px rgba(51, 153, 255, 0.7),
+    0 0 30px rgba(51, 153, 255, 0.5);
   animation: ${scanAnimation} 2s ease-in-out infinite;
 `;
 
 const LoadingText = styled.div`
   font-family: 'Space Mono', monospace;
-  color: #3399ff;
+  color: #e50914;
   font-size: 1.5rem;
-  text-shadow: 0 0 10px rgba(51, 153, 255, 0.5);
   margin-bottom: 20px;
   letter-spacing: 2px;
 `;
@@ -137,7 +138,8 @@ const TypedText = styled.div`
   white-space: nowrap;
   overflow: hidden;
   border-right: 3px solid #3399ff;
-  animation: ${typeAnimation} 3.5s steps(40, end),
+  animation:
+    ${typeAnimation} 3.5s steps(40, end),
     ${blinkCursor} 0.75s step-end infinite;
   color: #3399ff;
 `;

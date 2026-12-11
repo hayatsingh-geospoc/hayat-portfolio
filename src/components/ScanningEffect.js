@@ -8,7 +8,7 @@ const ScannerContainer = styled.div`
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 10;
+  z-index: 1;
 `;
 
 const ScanningLine = styled.div`
@@ -25,7 +25,7 @@ const ScanningLine = styled.div`
   );
   box-shadow: 0 0 20px rgba(51, 153, 255, 0.5), 0 0 40px rgba(51, 153, 255, 0.3);
   transform: translateY(-50%);
-  opacity: 0.7;
+  opacity: 0.35;
   z-index: 2;
 `;
 
@@ -61,7 +61,7 @@ const DataBits = styled.div`
   text-shadow: 0 0 5px rgba(51, 153, 255, 0.5);
   line-height: 1.2;
   letter-spacing: 1px;
-  opacity: 0.7;
+  opacity: 0.28;
   padding: 0 20px;
   transform: translateY(-50%);
   z-index: 3;

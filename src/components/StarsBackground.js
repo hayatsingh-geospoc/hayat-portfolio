@@ -90,6 +90,7 @@ const StarsBig = styled.div`
 `;
 
 const Title = styled.div`
+  display: none;
   position: fixed;
   z-index: -1;
   top: 50%;
