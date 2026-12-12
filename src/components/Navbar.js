@@ -6,11 +6,13 @@ const NavBarContainer = styled.nav`
   top: 0;
   left: 0;
   width: 100%;
-  padding: 18px 4vw;
+  padding: calc(14px + env(safe-area-inset-top))
+    max(4vw, env(safe-area-inset-right)) 14px
+    max(4vw, env(safe-area-inset-left));
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
+  align-items: flex-start;
+  gap: 12px;
   z-index: 100;
   background: ${({ $solid }) =>
     $solid
@@ -42,6 +44,11 @@ const LogoMark = styled.img`
   object-position: center 16%;
   border-radius: 0;
   opacity: 0.72;
+
+  @media (max-width: 380px) {
+    width: 40px;
+    height: 40px;
+  }
 `;
 
 const NavLinks = styled.div`
@@ -50,7 +57,7 @@ const NavLinks = styled.div`
   justify-content: flex-end;
   gap: 8px 22px;
 
-  @media (max-width: 800px) {
+  @media (max-width: 1024px) {
     display: ${({ $open }) => ($open ? 'flex' : 'none')};
     flex-direction: column;
     align-items: flex-start;
@@ -70,7 +77,7 @@ const NavLink = styled.a`
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
-  padding: 4px 0;
+  padding: 10px 0;
 
   &:hover,
   &.active {
@@ -90,7 +97,10 @@ const MobileMenuButton = styled.button`
   font-size: 24px;
   cursor: pointer;
 
-  @media (max-width: 800px) {
+  min-width: 44px;
+  min-height: 44px;
+
+  @media (max-width: 1024px) {
     display: block;
   }
 `;
@@ -106,27 +116,42 @@ const Navbar = ({ sections }) => {
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      setSolid(window.scrollY > 40);
-      const scrollPosition = window.scrollY + 120;
+    let frame = 0;
+    let lastY = -1;
+    let lastSolid = false;
+    let lastId = 'home';
 
-      for (let i = sections.length - 1; i >= 0; i -= 1) {
-        const section = sections[i];
-        if (section.ref.current) {
-          const offsetTop =
-            section.ref.current.getBoundingClientRect().top + window.scrollY;
+    const tick = () => {
+      const y = window.scrollY;
+      if (y !== lastY) {
+        lastY = y;
+        const solidNow = y > 40;
+        if (solidNow !== lastSolid) {
+          lastSolid = solidNow;
+          setSolid(solidNow);
+        }
 
-          if (scrollPosition >= offsetTop) {
-            setActiveSection(section.id);
-            break;
+        const scrollPosition = y + 120;
+        for (let i = sections.length - 1; i >= 0; i -= 1) {
+          const section = sections[i];
+          if (section.ref.current) {
+            const offsetTop =
+              section.ref.current.getBoundingClientRect().top + y;
+            if (scrollPosition >= offsetTop) {
+              if (section.id !== lastId) {
+                lastId = section.id;
+                setActiveSection(section.id);
+              }
+              break;
+            }
           }
         }
       }
+      frame = requestAnimationFrame(tick);
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, [sections]);
 
   return (

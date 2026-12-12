@@ -81,7 +81,7 @@ const LoadingText = styled.div`
 `;
 
 const ProgressContainer = styled.div`
-  width: 300px;
+  width: min(300px, calc(100vw - 32px));
   height: 3px;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 3px;
@@ -101,7 +101,7 @@ const CodeSnippet = styled.div`
   background: rgba(10, 25, 47, 0.7);
   padding: 15px;
   border-radius: 5px;
-  width: 300px;
+  width: min(300px, calc(100vw - 32px));
   margin-top: 30px;
   font-family: 'Space Mono', monospace;
   font-size: 0.9rem;

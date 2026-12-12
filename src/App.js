@@ -119,6 +119,8 @@ const skills = [
 
 const AppContainer = styled.div`
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
   background: #141414;
   color: #fff;
   opacity: ${(props) => (props.$show ? 1 : 0)};
@@ -132,12 +134,25 @@ const Hero = styled.section`
   align-items: flex-end;
   padding: 0 4vw 10vh;
   overflow: hidden;
-  scroll-margin-top: 72px;
+  scroll-margin-top: 120px;
 
-  @media (max-width: 800px) {
+  @media (max-width: 900px) {
     min-height: auto;
     display: block;
-    padding: 72vh 5vw 36px;
+    padding: calc(112px + 50vh + 16px) max(5vw, env(safe-area-inset-right)) 32px
+      max(5vw, env(safe-area-inset-left));
+  }
+
+  @media (max-width: 900px) and (max-height: 700px) {
+    padding-top: calc(100px + 42vh + 12px);
+  }
+
+  @media (max-width: 900px) and (orientation: landscape) {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding: 88px max(5vw, env(safe-area-inset-right)) 28px
+      max(5vw, env(safe-area-inset-left));
   }
 `;
 
@@ -174,14 +189,39 @@ const HeroMedia = styled.div`
     }
   }
 
-  @media (max-width: 800px) {
-    height: 70vh;
+  @media (max-width: 900px) {
+    top: 112px;
+    bottom: auto;
+    height: 50vh;
 
     img {
       width: 100%;
-      -webkit-mask-image: linear-gradient(transparent 55%, #000 100%);
-      mask-image: linear-gradient(transparent 55%, #000 100%);
+      object-position: center 12%;
+      -webkit-mask-image: linear-gradient(#000 0%, #000 68%, transparent 100%);
+      mask-image: linear-gradient(#000 0%, #000 68%, transparent 100%);
       animation: none;
+    }
+  }
+
+  @media (max-width: 900px) and (max-height: 700px) {
+    top: 100px;
+    height: 42vh;
+  }
+
+  @media (max-width: 900px) and (orientation: landscape) {
+    top: 0;
+    height: 100%;
+
+    img {
+      width: 52%;
+      object-position: center 16%;
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 34%,
+        #000 100%
+      );
+      mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%);
     }
   }
 `;
@@ -194,8 +234,8 @@ const HeroShade = styled.div`
     linear-gradient(transparent 58%, #141414 100%);
   pointer-events: none;
 
-  @media (max-width: 800px) {
-    background: linear-gradient(transparent 42%, #141414 72%);
+  @media (max-width: 900px) {
+    background: linear-gradient(transparent 38%, #141414 78%);
   }
 `;
 
@@ -225,6 +265,41 @@ const HeroCopy = styled.div`
     max-width: 520px;
     margin-bottom: 22px;
   }
+
+  @media (max-width: 1100px) and (min-width: 901px) {
+    max-width: 48%;
+  }
+
+  @media (max-width: 900px) {
+    max-width: none;
+
+    h1 {
+      font-size: clamp(2rem, 11vw, 2.8rem);
+    }
+
+    h2 {
+      font-size: 1.05rem;
+    }
+
+    p {
+      font-size: 1rem;
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 900px) and (orientation: landscape) {
+    max-width: 44%;
+
+    h1 {
+      font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+    }
+
+    p {
+      max-width: none;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+  }
 `;
 
 const ButtonRow = styled.div`
@@ -236,6 +311,7 @@ const ButtonRow = styled.div`
 const HeroButton = styled.button`
   border: none;
   border-radius: 4px;
+  min-height: 44px;
   padding: 12px 22px;
   font: inherit;
   font-weight: 700;
@@ -257,21 +333,27 @@ const Main = styled.main`
 
 const Row = styled.section`
   padding: 18px 0 8px;
-  scroll-margin-top: 76px;
+  scroll-margin-top: 130px;
+  max-width: 100%;
 `;
 
 const RowTitle = styled.h2`
   font-size: 1.35rem;
   font-weight: 700;
-  padding: 0 4vw 12px;
+  padding: 0 max(4vw, env(safe-area-inset-right)) 12px
+    max(4vw, env(safe-area-inset-left));
 `;
 
 const Scroller = styled.div`
   display: flex;
   gap: 14px;
   overflow-x: auto;
-  padding: 8px 4vw 28px;
+  max-width: 100%;
+  padding: 8px max(4vw, env(safe-area-inset-right)) 28px
+    max(4vw, env(safe-area-inset-left));
   scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 
   &::-webkit-scrollbar {
     height: 8px;
@@ -284,7 +366,8 @@ const Scroller = styled.div`
 `;
 
 const Card = styled.article`
-  flex: 0 0 300px;
+  flex: 0 0 min(300px, 84vw);
+  width: min(300px, 84vw);
   min-height: 230px;
   padding: 18px 18px 16px;
   border-radius: 6px;
@@ -332,7 +415,8 @@ const PillWrap = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 0 4vw 18px;
+  padding: 0 max(4vw, env(safe-area-inset-right)) 18px
+    max(4vw, env(safe-area-inset-left));
 `;
 
 const Pill = styled.span`
@@ -345,11 +429,17 @@ const Pill = styled.span`
 `;
 
 const Panel = styled.section`
-  margin: 10px 4vw 28px;
+  margin: 10px max(4vw, env(safe-area-inset-right)) 28px
+    max(4vw, env(safe-area-inset-left));
   padding: 28px 28px 8px;
   background: #1a1a1a;
   border-radius: 8px;
-  scroll-margin-top: 76px;
+  scroll-margin-top: 130px;
+  overflow-wrap: anywhere;
+
+  @media (max-width: 600px) {
+    padding: 20px 16px 4px;
+  }
 
   h2 {
     font-size: 1.5rem;
@@ -377,22 +467,26 @@ const ContactForm = styled.form`
   display: flex;
   flex-direction: column;
   gap: 12px;
+  width: 100%;
   max-width: 480px;
   margin-bottom: 20px;
 
   input,
   textarea {
+    width: 100%;
     padding: 12px;
     border-radius: 4px;
     border: 1px solid #333;
     background: #141414;
     color: #fff;
     font: inherit;
+    font-size: 16px;
   }
 
   button {
     border: none;
     border-radius: 4px;
+    min-height: 44px;
     padding: 12px;
     background: #e50914;
     color: #fff;
@@ -412,6 +506,7 @@ function TiltCard({ children }) {
   const onMove = (event) => {
     const card = ref.current;
     if (!card) return;
+    if (window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
     const rect = card.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
